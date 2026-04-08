@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kgb-rag-agent"
+version = "0.2.0"
+description = "KGB-RAG unified local agent service"
+readme = "README_LOCAL.md"
+requires-python = ">=3.9"
+dependencies = [
+  "streamlit==1.35.0",
+  "streamlit_float==0.3.5",
+  "langchain-community==0.2.5",
+  "langchain-openai==0.1.8",
+  "neo4j==5.23.1",
+  "PyAudio==0.2.14",
+  "SpeechRecognition==3.10.4",
+  "dashscope==1.19.3",
+  "zhipuai==2.1.0.20240521",
+  "httpx-sse==0.4.0",
+  "fastapi==0.115.0",
+  "uvicorn==0.30.6",
+  "openai==1.46.1",
+  "click==8.1.7",
+  "rich==13.8.1",
+  "python-dotenv==1.0.1",
+]
+
+[project.scripts]
+text2sql = "src.cli.main:cli"
+
+[tool.setuptools]
+packages = ["src", "src.api", "src.agent", "src.cli", "src.mcp_server", "src.rag"]
+
